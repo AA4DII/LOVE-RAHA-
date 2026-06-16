@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For Raha ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+            font-family: 'Poppins', sans-serif;
+
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            background: linear-gradient(135deg, #ff5f9e, #ff8fc7, #ffd7ea);
+
+            overflow: hidden;
+
+            position: relative;
+
+            padding: 20px;
+
+        }
+
+        .card {
+
+            width: 100%;
+
+            max-width: 650px;
+
+            padding: 40px;
+
+            text-align: center;
+
+            background: rgba(255, 255, 255, 0.18);
+
+            backdrop-filter: blur(15px);
+
+            border-radius: 30px;
+
+            box-shadow: 0 8px 32px rgba(0, 0, 0, .15);
+
+            color: white;
+
+            z-index: 2;
+
+            animation: fadeUp 1s ease;
+
+        }
+
+        h1 {
+
+            font-size: 3rem;
+
+            margin-bottom: 10px;
+
+        }
+
+        h2 {
+
+            margin-bottom: 20px;
+
+        }
+
+        p {
+
+            line-height: 1.8;
+
+            font-size: 18px;
+
+        }
+
+        .buttons {
+
+            margin-top: 30px;
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 20px;
+
+        }
+
+        button {
+
+            padding: 15px 35px;
+
+            border: none;
+
+            border-radius: 50px;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+
+        }
+
+        .yes {
+
+            background: white;
+
+            color: #ff4f8a;
+
+        }
+
+        .yes:hover {
+
+            transform: scale(1.08);
+
+        }
+
+        .no {
+
+            background: #ff4f8a;
+
+            color: white;
+
+            position: relative;
+
+        }
+
+        .teddy {
+
+            position: absolute;
+
+            font-size: 70px;
+
+            animation: float 4s infinite ease-in-out;
+
+        }
+
+        .teddy.left {
+
+            left: 5%;
+
+            bottom: 10%;
+
+        }
+
+        .teddy.right {
+
+            right: 5%;
+
+            bottom: 10%;
+
+            animation-delay: 2s;
+
+        }
+
+        .heart {
+
+            position: absolute;
+
+            animation: rise 6s linear infinite;
+
+        }
+
+        .hidden {
+
+            display: none;
+
+        }
+
+        .result img {
+
+            width: 220px;
+
+            height: 220px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            border: 6px solid white;
+
+            box-shadow: 0 0 30px rgba(255, 255, 255, .8);
+
+            margin-bottom: 20px;
+
+        }
+
+        .result {
+
+            animation: zoomIn 1s ease;
+
+        }
+
+        @keyframes rise {
+
+            0% {
+
+                transform: translateY(100vh);
+
+                opacity: 1;
+
+            }
+
+            100% {
+
+                transform: translateY(-150px);
+
+                opacity: 0;
+
+            }
+
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+
+                transform: translateY(0);
+
+            }
+
+            50% {
+
+                transform: translateY(-20px);
+
+            }
+
+        }
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(50px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+
+            }
+
+        }
+
+        @keyframes zoomIn {
+
+            from {
+
+                opacity: 0;
+
+                transform: scale(.5);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: scale(1);
+
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="teddy left">🧸</div>
+
+    <div class="teddy right">🧸</div>
+
+    <div class="card" id="card">
+
+        <div id="start">
+
+            <h1>❤️ Raha ❤️</h1>
+
+            <h2>You Make My World Beautiful ✨</h2>
+
+            <p>
+
+                Every moment with you feels special.
+
+                Your smile brightens my day,
+
+                your voice comforts my heart,
+
+                and your presence makes everything better.
+
+            </p>
+
+            <div class="buttons">
+
+                <button class="yes" onclick="showLove()">Yes ❤️</button>
+
+                <button class="no" id="noBtn">No 😜</button>
+
+            </div>
+
+        </div>
+
+        <div class="result hidden" id="result">
+
+            <img src="https://scontent.fluh1-4.fna.fbcdn.net/v/t1.15752-9/724424535_1681927959693208_7273476958573999561_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=fc17b8&_nc_ohc=mTtW7gTJcnoQ7kNvwH4a_O3&_nc_oc=AdrzLRI-JPWmCseLFa_W-cfEVvGNfDtZK0s0UV09zwvk9W49ipguEzjLSaZYKUM7soM&_nc_zt=23&_nc_ht=scontent.fluh1-4.fna&_nc_ss=7baaf&oh=03_Q7cD5gEwvbVUNrx8CBxOc7BGwleAUkSeGo1M4gvWtjOgxRoh7w&oe=6A5842C4"
+                alt="Raha">
+
+            <h2>💖 My Dear Raha 💖</h2>
+
+            <p>
+
+                Raha ❤️,
+
+                Jab se tum meri life mein aayi ho,
+
+                meri duniya pehle se zyada khoobsurat ho gayi hai.
+
+                Tumhari smile meri favourite notification hai 😊
+
+                aur tumhari khushi meri sabse badi happiness.
+
+                Main har din tumhe aur zyada pasand karta hoon,
+
+                aur har din mujhe ye ehsaas hota hai ki tum meri life ka
+
+                sabse beautiful part ho.
+
+                Mujhe future ke baare mein sab kuch nahi pata,
+
+                lekin itna zaroor pata hai ki main har khushi,
+
+                har sapne aur har mushkil mein tumhara saath dena chahta hoon.
+
+                Tum sirf meri girlfriend nahi ho,
+
+                tum meri best friend,
+
+                meri happiness,
+
+                aur meri duniya ho. ❤️
+
+                ✨ Raha, I Love You Forever ✨
+
+                💍 Will You Stay With Me Forever? 💍
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function showLove() {
+
+            document.getElementById("start").style.display = "none";
+
+            document.getElementById("result").classList.remove("hidden");
+
+        }
+
+        const noBtn = document.getElementById("noBtn");
+
+        noBtn.addEventListener("mouseover", function () {
+
+            const x = Math.random() * 250 - 125;
+
+            const y = Math.random() * 150 - 75;
+
+            this.style.transform = `translate(${x}px,${y}px)`;
+
+        });
+
+        function createHeart() {
+
+            const heart = document.createElement("div");
+
+            heart.classList.add("heart");
+
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.fontSize = (20 + Math.random() * 20) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+
+                heart.remove();
+
+            }, 6000);
+
+        }
+
+        setInterval(createHeart, 250);
+
+    </script>
+
+</body>
+
+</html>
